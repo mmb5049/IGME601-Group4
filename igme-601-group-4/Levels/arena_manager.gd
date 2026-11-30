@@ -116,11 +116,14 @@ func enemy_died():
 		game_over(true)
 
 func game_over(won:bool):
-	
 	if game_over_screen != null:
 		game_over_screen.visible = true
 		game_over_screen.win_screen.visible = won
 		game_over_screen.lose_screen.visible = not won
+		if won:
+			GlobalSound.play_sfx(Global.SoundEffect.Win)
+		else:
+			GlobalSound.play_sfx(Global.SoundEffect.Lose)
 
 func load_level_data() -> void:
 	if not FileAccess.file_exists(levels_file):

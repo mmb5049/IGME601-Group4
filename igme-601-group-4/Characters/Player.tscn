@@ -18,8 +18,10 @@
 [ext_resource type="Texture2D" uid="uid://cmqbgiq1lu4dt" path="res://Materials/grunge_cracked_texture_background_1307.jpg" id="15_wbcqo"]
 [ext_resource type="Script" uid="uid://b443gq8qkq3ob" path="res://Characters/character_ui.gd" id="16_wbcqo"]
 [ext_resource type="Script" uid="uid://dbs4t46f3pbsg" path="res://Characters/sounds.gd" id="18_2grho"]
-[ext_resource type="AudioStream" uid="uid://c66y1s0pr0b8" path="res://Sounds/SFX/slash.wav" id="18_x870h"]
+[ext_resource type="AudioStream" uid="uid://bx8d1n0f758th" path="res://Sounds/SFX/slash 2.wav" id="19_u0thl"]
 [ext_resource type="AudioStream" uid="uid://44h2a2glpll4" path="res://Sounds/SFX/miss_woosh.wav" id="20_icbm8"]
+[ext_resource type="AudioStream" uid="uid://en8p4s8cjhqg" path="res://Sounds/SFX/dash_woosh.wav" id="21_u0thl"]
+[ext_resource type="AudioStream" uid="uid://cx0rpd4qwotty" path="res://Sounds/SFX/move.mp3" id="22_j4b6j"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0f3il"]
 
@@ -695,14 +697,27 @@ _actor = NodePath("../..")
 [node name="Sounds" type="Node" parent="." unique_id=1456686350 node_paths=PackedStringArray("sound_lookup")]
 script = ExtResource("18_2grho")
 sound_lookup = {
-1: NodePath("Slash")
+1: NodePath("Slash"),
+2: NodePath("Miss"),
+4: NodePath("Dash"),
+11: NodePath("Move")
 }
 
 [node name="Slash" type="AudioStreamPlayer" parent="Sounds" unique_id=1762205997]
-stream = ExtResource("18_x870h")
-volume_db = -6.0
+stream = ExtResource("19_u0thl")
+volume_db = 3.0
 max_polyphony = 2
 
 [node name="Miss" type="AudioStreamPlayer" parent="Sounds" unique_id=1183177650]
 stream = ExtResource("20_icbm8")
+volume_db = 6.0
+max_polyphony = 2
+
+[node name="Dash" type="AudioStreamPlayer" parent="Sounds" unique_id=243938311]
+stream = ExtResource("21_u0thl")
+max_polyphony = 2
+
+[node name="Move" type="AudioStreamPlayer" parent="Sounds" unique_id=1828600454]
+stream = ExtResource("22_j4b6j")
+volume_db = -6.0
 max_polyphony = 2

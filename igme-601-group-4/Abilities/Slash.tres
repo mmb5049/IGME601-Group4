@@ -15,5 +15,6 @@ damage = 5
 animation = ExtResource("1_b255d")
 targeting_type = 3
 info_card = ExtResource("3_ptatf")
-sound_effect = 1
+sound_action = 1
+sound_fail = 2
 metadata/_custom_type_script = "uid://bb2g6ka3m3kqr"

@@ -6,6 +6,7 @@ class_name SoundPlayer
 
 func play_sfx(effect:Global.SoundEffect) -> bool:
 	if sound_lookup.has(effect):
+		print("Playing sound: " + str(effect))
 		sound_lookup[effect].play();
 		return true
 	return false

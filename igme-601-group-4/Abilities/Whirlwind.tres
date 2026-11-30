@@ -17,4 +17,5 @@ animation = ExtResource("1_amp14")
 presentation = ExtResource("3_presentation")
 targeting_type = 4
 info_card = ExtResource("3_unf4d")
+sound_action = 1
 metadata/_custom_type_script = "uid://bb2g6ka3m3kqr"

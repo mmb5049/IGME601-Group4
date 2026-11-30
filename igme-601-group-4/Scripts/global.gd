@@ -43,10 +43,11 @@ enum SoundEffect{
 	Dash,
 	Hover,
 	Click,
-	EnemyDie,
+	Die,
 	ActionPhase,
 	Win,
-	Lose
+	Lose,
+	Move
 }
 
 ## returns true if _value has all flags in _flag

@@ -81,6 +81,8 @@ func _refresh_display() -> void:
 func _mouse_enter() -> void:
 	_hovered = true
 	_refresh_display()
+	if active and _hovered:
+		GlobalSound.play_sfx(Global.SoundEffect.Hover)
 
 
 func _mouse_exit() -> void:
@@ -93,6 +95,8 @@ func _input_event(_camera: Camera3D, event: InputEvent, _hit: Vector3,
 	if Engine.is_editor_hint() or not active or level_scene == null:
 		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if active and _hovered:
+			GlobalSound.play_sfx(Global.SoundEffect.Click)
 		var new_scene:ArenaManager = level_scene.instantiate()
 		new_scene.current_level = level_id
 		Global.switch_scenes(new_scene)

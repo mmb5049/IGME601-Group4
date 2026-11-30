@@ -340,6 +340,9 @@ func execute_ability(ability: Ability, target: AbilityTarget) -> bool:
 		Global.AbilityType.MOVEMENT: 
 			## sister function "get_destination" in movement. Make sure to update when
 			## changing functionality here
+			if sound_player:
+				sound_player.play_sfx(ability.sound_immediate)
+				sound_player.play_sfx(ability.sound_action)
 			if ability.targeting_type == Global.TargetingType.ANNULAR:
 				# A ring has no single movement destination.
 				succeeded = false
@@ -355,9 +358,13 @@ func execute_ability(ability: Ability, target: AbilityTarget) -> bool:
 					movement.pathfind(destination)
 					if movement.target_cell != movement.current_cell:
 						await movement.done_moving
+			if sound_player and not succeeded:
+				sound_player.play_sfx(ability.sound_fail)
 
 		Global.AbilityType.ATTACK:
 			#_attack_applied = false
+			if sound_player:
+				sound_player.play_sfx(ability.sound_immediate)
 			if ability.presentation != null:
 				@warning_ignore("redundant_await")
 				var completed: bool = await ability.presentation.play(self, presentation_visual, target)

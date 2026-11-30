@@ -236,6 +236,9 @@ func face_player() -> void:
 func _execute_action(entry: QueuedAbility) -> bool:
 	match entry.ability.type:
 		Global.AbilityType.MOVEMENT:
+			if sound_player:
+				sound_player.play_sfx(entry.ability.sound_immediate)
+				sound_player.play_sfx(entry.ability.sound_action)
 			return await movement.execute_directional_move(entry.target.direction, entry.ability.range)
 		Global.AbilityType.ATTACK:
 			if entry.ability.presentation != null:
@@ -255,6 +258,9 @@ func _execute_action(entry: QueuedAbility) -> bool:
 func die() -> void:
 	if _dying:
 		return
+	super()
+	if sound_player:
+		sound_player.play_sfx(Global.SoundEffect.Die)
 	_dying = true
 	var lethal_hit := health.is_dead
 	health.is_dead = true

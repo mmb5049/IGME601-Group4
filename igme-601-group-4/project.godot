@@ -20,6 +20,7 @@ config/icon="uid://c48om3bkqudc4"
 
 Global="*uid://blo2hic5veb6m"
 HexGrid="*uid://bb0hd8ec4i4l0"
+GlobalSound="*uid://by2rotllgcdh2"
 
 [display]
 

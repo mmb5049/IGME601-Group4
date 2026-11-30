@@ -13,4 +13,5 @@ cost = 25
 range = 5
 targeting_type = 1
 info_card = ExtResource("2_stjd2")
+sound_immediate = 4
 metadata/_custom_type_script = "uid://bb2g6ka3m3kqr"

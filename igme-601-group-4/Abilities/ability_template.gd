@@ -30,4 +30,6 @@ class_name Ability
 @export var info_card: Texture2D
 
 @export_category("Sound")
-@export var sound_effect: Global.SoundEffect
+@export var sound_immediate: Global.SoundEffect
+@export var sound_action: Global.SoundEffect
+@export var sound_fail: Global.SoundEffect

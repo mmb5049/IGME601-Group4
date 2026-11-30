@@ -17,6 +17,8 @@
 [ext_resource type="Script" uid="uid://b443gq8qkq3ob" path="res://Characters/character_ui.gd" id="11_tdpgy"]
 [ext_resource type="Script" uid="uid://dbs4t46f3pbsg" path="res://Characters/sounds.gd" id="16_w1l2g"]
 [ext_resource type="AudioStream" uid="uid://c66y1s0pr0b8" path="res://Sounds/SFX/slash.wav" id="17_w524q"]
+[ext_resource type="AudioStream" uid="uid://bddu7i47bvaw1" path="res://Sounds/SFX/enemy_die.wav" id="18_w524q"]
+[ext_resource type="AudioStream" uid="uid://cx0rpd4qwotty" path="res://Sounds/SFX/move.mp3" id="19_6u8my"]
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_r4647"]
 _data = {
@@ -235,11 +237,22 @@ _enemy = NodePath("../..")
 [node name="Sounds" type="Node" parent="." unique_id=812611775 node_paths=PackedStringArray("sound_lookup")]
 script = ExtResource("16_w1l2g")
 sound_lookup = {
-1: NodePath("Slash")
+1: NodePath("Slash"),
+7: NodePath("Die"),
+11: NodePath("Move")
 }
 
 [node name="Slash" type="AudioStreamPlayer" parent="Sounds" unique_id=1031786039]
 stream = ExtResource("17_w524q")
+volume_db = -6.0
+max_polyphony = 2
+
+[node name="Die" type="AudioStreamPlayer" parent="Sounds" unique_id=1200786985]
+stream = ExtResource("18_w524q")
+max_polyphony = 2
+
+[node name="Move" type="AudioStreamPlayer" parent="Sounds" unique_id=1520189668]
+stream = ExtResource("19_6u8my")
 volume_db = -6.0
 max_polyphony = 2
 
