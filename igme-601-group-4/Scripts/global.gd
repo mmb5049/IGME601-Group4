@@ -35,6 +35,20 @@ enum OccupiedType {
 	DYNAMIC = 1 << 1
 }
 
+enum SoundEffect{
+	None,
+	Slash,
+	Miss,
+	Whirlwind,
+	Dash,
+	Hover,
+	Click,
+	EnemyDie,
+	ActionPhase,
+	Win,
+	Lose
+}
+
 ## returns true if _value has all flags in _flag
 func contains_all_flags(_value, _flag) -> bool:
 	return (_value & _flag) == _flag

@@ -64,6 +64,8 @@ var current_mode: PlayerMode = PlayerMode.NONE
 func _ready() -> void:
 	if ability_sequence_ui != null:
 		ability_sequence_ui.bind_player(self)
+	if sound_player == null:
+		print("Missing sound player: " + str(self))
 	await get_parent().last_scene_done
 	Global.player = self
 	

@@ -63,7 +63,7 @@ func _ready() -> void:
 			spawn_level_contents()
 	else:
 		# Tutorials and the original Arena do not use numbered JSON layouts.
-		if enemy_parent and int(current_level) > 1:
+		if enemy_parent and int(current_level) == -1:
 			spawn_enemy(Vector2i(1,1))
 			spawn_enemy(Vector2i(3,-1))
 			spawn_enemy(Vector2i(-2,-2))

@@ -17,6 +17,9 @@
 [ext_resource type="Shader" uid="uid://dro6pejj8lvd3" path="res://Materials/Shaders/hologram.gdshader" id="14_ijtlc"]
 [ext_resource type="Texture2D" uid="uid://cmqbgiq1lu4dt" path="res://Materials/grunge_cracked_texture_background_1307.jpg" id="15_wbcqo"]
 [ext_resource type="Script" uid="uid://b443gq8qkq3ob" path="res://Characters/character_ui.gd" id="16_wbcqo"]
+[ext_resource type="Script" uid="uid://dbs4t46f3pbsg" path="res://Characters/sounds.gd" id="18_2grho"]
+[ext_resource type="AudioStream" uid="uid://c66y1s0pr0b8" path="res://Sounds/SFX/slash.wav" id="18_x870h"]
+[ext_resource type="AudioStream" uid="uid://44h2a2glpll4" path="res://Sounds/SFX/miss_woosh.wav" id="20_icbm8"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0f3il"]
 
@@ -688,3 +691,18 @@ action_number = NodePath("ActionNumberUI")
 [node name="ActionNumberUI" parent="UI" unique_id=162314650 node_paths=PackedStringArray("_actor") instance=ExtResource("11_action_number")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0)
 _actor = NodePath("../..")
+
+[node name="Sounds" type="Node" parent="." unique_id=1456686350 node_paths=PackedStringArray("sound_lookup")]
+script = ExtResource("18_2grho")
+sound_lookup = {
+1: NodePath("Slash")
+}
+
+[node name="Slash" type="AudioStreamPlayer" parent="Sounds" unique_id=1762205997]
+stream = ExtResource("18_x870h")
+volume_db = -6.0
+max_polyphony = 2
+
+[node name="Miss" type="AudioStreamPlayer" parent="Sounds" unique_id=1183177650]
+stream = ExtResource("20_icbm8")
+max_polyphony = 2

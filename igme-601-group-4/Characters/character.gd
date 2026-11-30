@@ -38,6 +38,9 @@ character_mask:Global.EntityMask = attack_mask, use_preview = false) -> void:
 	# if we want to deal damage multiple times in one ability,
 	# this number signifies the index of which attack it is
 
+	if sound_player:
+		sound_player.play_sfx(ability.sound_effect)
+
 	# Calculate damage
 	var final_damage: int = ability.damage
 	if self_enhance_stacks > 0:

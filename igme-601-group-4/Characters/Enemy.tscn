@@ -15,6 +15,8 @@
 [ext_resource type="Script" uid="uid://bl22qcqt5bvd6" path="res://Characters/hologram.gd" id="11_6vurl"]
 [ext_resource type="Shader" uid="uid://dro6pejj8lvd3" path="res://Materials/Shaders/hologram.gdshader" id="11_b5jcg"]
 [ext_resource type="Script" uid="uid://b443gq8qkq3ob" path="res://Characters/character_ui.gd" id="11_tdpgy"]
+[ext_resource type="Script" uid="uid://dbs4t46f3pbsg" path="res://Characters/sounds.gd" id="16_w1l2g"]
+[ext_resource type="AudioStream" uid="uid://c66y1s0pr0b8" path="res://Sounds/SFX/slash.wav" id="17_w524q"]
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_r4647"]
 _data = {
@@ -50,12 +52,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9622617, 0)
 script = ExtResource("3_r4647")
 max = 10
 
-[node name="VisualPivot" type="Node3D" parent="."]
+[node name="VisualPivot" type="Node3D" parent="." unique_id=1616472664]
 
 [node name="Pivot" parent="VisualPivot" unique_id=790799423 instance=ExtResource("3_16c55")]
 transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0)
 
-[node name="Skeleton3D" parent="VisualPivot/Pivot" index="0" unique_id=1981908507]
+[node name="Skeleton3D" parent="VisualPivot/Pivot" index="0" unique_id=1240676367]
 bones/0/position = Vector3(3.6954814e-06, 0.0037289695, -9.156007e-06)
 bones/0/rotation = Quaternion(-0.0022096976, 1.9929488e-05, -0.010155457, 0.999946)
 bones/1/rotation = Quaternion(0.13959458, 0.0017724395, 0.004262328, 0.9901981)
@@ -110,11 +112,11 @@ bones/61/rotation = Quaternion(-0.45352215, -0.070923895, 0.038608838, 0.8875792
 bones/62/rotation = Quaternion(0.6043026, -0.0038150665, 0.1098681, 0.7891344)
 bones/63/rotation = Quaternion(0.3431002, 0.10457877, 0.0916434, 0.9289494)
 
-[node name="Cube" parent="VisualPivot/Pivot/Skeleton3D" index="0" unique_id=1922800396]
+[node name="Cube" parent="VisualPivot/Pivot/Skeleton3D" index="0" unique_id=1700799061]
 surface_material_override/0 = ExtResource("3_mfhi6")
 script = ExtResource("4_oie3p")
 
-[node name="AnimationPlayer" parent="VisualPivot/Pivot" index="1" unique_id=1383296118]
+[node name="AnimationPlayer" parent="VisualPivot/Pivot" index="1" unique_id=2006512231]
 libraries/Enemy = SubResource("AnimationLibrary_r4647")
 autoplay = &"Enemy/Idle"
 
@@ -126,7 +128,7 @@ parent = NodePath("..")
 movement = NodePath("Movement")
 health = NodePath("HoloHealth")
 
-[node name="Skeleton3D" parent="PivotHolo" index="0" unique_id=1981908507]
+[node name="Skeleton3D" parent="PivotHolo" index="0" unique_id=1240676367]
 bones/0/position = Vector3(3.6954814e-06, 0.0037289695, -9.156007e-06)
 bones/0/rotation = Quaternion(-0.0022096976, 1.9929488e-05, -0.010155457, 0.999946)
 bones/1/rotation = Quaternion(0.13959458, 0.0017724395, 0.004262328, 0.9901981)
@@ -181,11 +183,11 @@ bones/61/rotation = Quaternion(-0.45352215, -0.070923895, 0.038608838, 0.8875792
 bones/62/rotation = Quaternion(0.6043026, -0.0038150665, 0.1098681, 0.7891344)
 bones/63/rotation = Quaternion(0.3431002, 0.10457877, 0.0916434, 0.9289494)
 
-[node name="Cube" parent="PivotHolo/Skeleton3D" index="0" unique_id=1922800396]
+[node name="Cube" parent="PivotHolo/Skeleton3D" index="0" unique_id=1700799061]
 surface_material_override/0 = SubResource("ShaderMaterial_6vurl")
 script = ExtResource("4_oie3p")
 
-[node name="AnimationPlayer" parent="PivotHolo" index="1" unique_id=1383296118]
+[node name="AnimationPlayer" parent="PivotHolo" index="1" unique_id=2006512231]
 libraries/Enemy = SubResource("AnimationLibrary_r4647")
 autoplay = &"Enemy/Idle"
 
@@ -213,15 +215,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07, 0.5)
 script = ExtResource("8_health_bar")
 outline_width = 0.046
 
-[node name="CanvasLayer" type="CanvasLayer" parent="UI/HealthBar"]
+[node name="CanvasLayer" type="CanvasLayer" parent="UI/HealthBar" unique_id=16769809]
 layer = 8
 
-[node name="Pixelation" type="CanvasGroup" parent="UI/HealthBar/CanvasLayer"]
+[node name="Pixelation" type="CanvasGroup" parent="UI/HealthBar/CanvasLayer" unique_id=1085339638]
 material = ExtResource("9_pixelation")
 
-[node name="HealthValue" type="Label" parent="UI/HealthBar/CanvasLayer/Pixelation"]
+[node name="HealthValue" type="Label" parent="UI/HealthBar/CanvasLayer/Pixelation" unique_id=1403632408]
 visible = false
-mouse_filter = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 22
@@ -230,6 +231,17 @@ horizontal_alignment = 1
 [node name="EnemyAbilityQueueUI" parent="UI" unique_id=949041406 node_paths=PackedStringArray("_enemy") instance=ExtResource("6_queue_ui")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 _enemy = NodePath("../..")
+
+[node name="Sounds" type="Node" parent="." unique_id=812611775 node_paths=PackedStringArray("sound_lookup")]
+script = ExtResource("16_w1l2g")
+sound_lookup = {
+1: NodePath("Slash")
+}
+
+[node name="Slash" type="AudioStreamPlayer" parent="Sounds" unique_id=1031786039]
+stream = ExtResource("17_w524q")
+volume_db = -6.0
+max_polyphony = 2
 
 [editable path="VisualPivot/Pivot"]
 [editable path="PivotHolo"]
