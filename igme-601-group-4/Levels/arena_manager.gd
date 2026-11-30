@@ -15,7 +15,7 @@ var current_level_data: Dictionary = {}
 @export var walls: Array[WallData] = []
 
 var enemy_scene = preload("res://Characters/Enemy.tscn")
-var wall_scene = preload("res://Arena Features/Wall.tscn")
+var wall_scene = preload("res://Arena Features/wall.tscn")
 var wall_breakable_scene = preload("res://Arena Features/breakable_wall.tscn")
 var enemies:Array[Enemy]
 var total_enemies:int = 0
