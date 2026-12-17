@@ -15,7 +15,7 @@ var current_level_data: Dictionary = {}
 @export var walls: Array[WallData] = []
 
 var enemy_scene = preload("res://Characters/Enemy.tscn")
-var wall_scene = preload("res://Arena Features/wall.tscn")
+var wall_scene = preload("res://Arena Features/Wall.tscn")
 var wall_breakable_scene = preload("res://Arena Features/breakable_wall.tscn")
 var enemies:Array[Enemy]
 var total_enemies:int = 0
@@ -63,7 +63,7 @@ func _ready() -> void:
 			spawn_level_contents()
 	else:
 		# Tutorials and the original Arena do not use numbered JSON layouts.
-		if enemy_parent and int(current_level) == -1:
+		if enemy_parent and int(current_level) == -1 or int(current_level) == 1:
 			spawn_enemy(Vector2i(1,1))
 			spawn_enemy(Vector2i(3,-1))
 			spawn_enemy(Vector2i(-2,-2))
