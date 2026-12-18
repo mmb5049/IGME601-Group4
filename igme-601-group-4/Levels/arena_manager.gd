@@ -63,7 +63,7 @@ func _ready() -> void:
 			spawn_level_contents()
 	else:
 		# Tutorials and the original Arena do not use numbered JSON layouts.
-		if enemy_parent and int(current_level) > 1:
+		if enemy_parent and int(current_level) == -1 or int(current_level) == 1:
 			spawn_enemy(Vector2i(1,1))
 			spawn_enemy(Vector2i(3,-1))
 			spawn_enemy(Vector2i(-2,-2))
@@ -116,11 +116,14 @@ func enemy_died():
 		game_over(true)
 
 func game_over(won:bool):
-	
 	if game_over_screen != null:
 		game_over_screen.visible = true
 		game_over_screen.win_screen.visible = won
 		game_over_screen.lose_screen.visible = not won
+		if won:
+			GlobalSound.play_sfx(Global.SoundEffect.Win)
+		else:
+			GlobalSound.play_sfx(Global.SoundEffect.Lose)
 
 func load_level_data() -> void:
 	if not FileAccess.file_exists(levels_file):

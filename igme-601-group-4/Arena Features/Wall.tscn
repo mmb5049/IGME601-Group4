@@ -9,6 +9,7 @@
 [ext_resource type="Material" uid="uid://csqdap7v7ufvi" path="res://Materials/hologram.tres" id="7_nc33i"]
 [ext_resource type="Shader" uid="uid://dro6pejj8lvd3" path="res://Materials/Shaders/hologram.gdshader" id="8_cncg8"]
 [ext_resource type="Texture2D" uid="uid://cmqbgiq1lu4dt" path="res://Materials/grunge_cracked_texture_background_1307.jpg" id="9_g06tl"]
+[ext_resource type="Script" uid="uid://dbs4t46f3pbsg" path="res://Characters/sounds.gd" id="10_cncg8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_v1hem"]
 render_priority = 0
@@ -54,3 +55,6 @@ script = ExtResource("3_lb6w6")
 script = ExtResource("2_420lp")
 character = NodePath("..")
 metadata/_custom_type_script = "uid://c1a8bcrjruokn"
+
+[node name="Sounds" type="Node" parent="." unique_id=1484229439]
+script = ExtResource("10_cncg8")

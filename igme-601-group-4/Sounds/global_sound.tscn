@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://by2rotllgcdh2"]
+
+[ext_resource type="Script" uid="uid://buckrlkla6wyu" path="res://Scripts/global_sound.gd" id="1_6llmo"]
+[ext_resource type="AudioStream" uid="uid://dteevef0ufw0a" path="res://Sounds/SFX/mouse_click.wav" id="2_rij7g"]
+[ext_resource type="AudioStream" uid="uid://bbqy0ymccciai" path="res://Sounds/SFX/mouse_hover.wav" id="3_rij7g"]
+[ext_resource type="AudioStream" uid="uid://5rtrj8y5x2o3" path="res://Sounds/SFX/success.wav" id="4_srrx3"]
+[ext_resource type="AudioStream" uid="uid://bwig36d2kn42w" path="res://Sounds/SFX/failure.mp3" id="5_8x27j"]
+
+[node name="GlobalSound" type="Node" unique_id=426506270 node_paths=PackedStringArray("sound_lookup")]
+script = ExtResource("1_6llmo")
+sound_lookup = {
+5: NodePath("Hover"),
+6: NodePath("Click"),
+9: NodePath("Win"),
+10: NodePath("Lose")
+}
+
+[node name="Click" type="AudioStreamPlayer" parent="." unique_id=1832523314]
+stream = ExtResource("2_rij7g")
+volume_db = -6.0
+max_polyphony = 2
+
+[node name="Hover" type="AudioStreamPlayer" parent="." unique_id=1273943472]
+stream = ExtResource("3_rij7g")
+volume_db = -6.0
+max_polyphony = 2
+
+[node name="Win" type="AudioStreamPlayer" parent="." unique_id=1624142913]
+stream = ExtResource("4_srrx3")
+volume_db = -6.0
+max_polyphony = 2
+
+[node name="Lose" type="AudioStreamPlayer" parent="." unique_id=1004318301]
+stream = ExtResource("5_8x27j")
+volume_db = -6.0
+max_polyphony = 2

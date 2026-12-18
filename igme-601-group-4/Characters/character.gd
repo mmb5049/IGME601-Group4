@@ -57,11 +57,15 @@ character_mask:Global.EntityMask = attack_mask, use_preview = false) -> void:
 		if (is_instance_valid(victim) and victim.health and not victim.is_queued_for_deletion() 
 		and Global.contains_all_flags(character_mask,victim.entity_type)):
 			victim.health.damage(final_damage, !use_preview)
+			if sound_player:
+				sound_player.play_sfx(ability.sound_action)
 		elif not use_preview:
 			var new_display: Node3D = number_display.instantiate()
 			get_parent().add_child(new_display)
 			new_display.global_position = HexGrid.hex_to_world(target_cell) + Vector3(0, 0.5, 0)
 			new_display.set_number(0)
+			if sound_player:
+				sound_player.play_sfx(ability.sound_fail)
 
 ## Reuses one evaluation result for grid highlighting, indicator feedback, and
 ## final confirmation so all three always agree about target legality.
@@ -123,3 +127,6 @@ show_possible:bool, target:AbilityTarget) -> void:
 
 		Global.TargetingType.NONE:
 			pass
+func die() -> void:
+	if sound_player:
+		sound_player.reparent(get_parent())
